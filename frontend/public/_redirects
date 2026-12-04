@@ -1,0 +1,3 @@
+# Netlify: proxy the API (same-origin cookies) and fall back to the SPA.
+/api/*  https://YOUR-API-HOST.onrender.com/api/:splat  200
+/*      /index.html  200
