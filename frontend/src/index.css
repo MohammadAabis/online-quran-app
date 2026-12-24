@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #d4a017;
+  /* Card / input / panel background. Use bg-surface (not bg-white) so it follows the theme. */
+  --color-surface: #ffffff;
+}
+
+/* `dark:` utilities apply when <html> has the .dark class (set by ThemeContext / theme-init.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Dark theme. Instead of sprinkling dark: classes over every component, we re-point the colour
+ * variables the components already use. Neutral scales are inverted (slate-900 headings become
+ * near-white, slate-200 borders become dark), and pale tints (*-50/100/200) become deep tints.
+ * Saturated colours used as button/badge backgrounds (brand-700, red-600, emerald-600, gold)
+ * are deliberately left alone so white-on-colour text keeps its contrast.
+ */
+.dark {
+  color-scheme: dark;
+  --color-surface: #121c19;
+
+  --color-stone-50: #0a110f;
+
+  --color-slate-50: #17221f;
+  --color-slate-100: #1e2b27;
+  --color-slate-200: #2a3934;
+  --color-slate-300: #3a4b45;
+  --color-slate-400: #7d8c87;
+  --color-slate-500: #94a39e;
+  --color-slate-600: #b1bdb9;
+  --color-slate-700: #cad4d0;
+  --color-slate-800: #dee6e3;
+  --color-slate-900: #f2f6f5;
+
+  --color-brand-50: #0f2a22;
+  --color-brand-100: #12382c;
+  --color-brand-200: #1f5444;
+
+  --color-emerald-50: #0d2a20;
+  --color-emerald-200: #1f5444;
+  --color-amber-50: #2b2110;
+  --color-amber-200: #5c4517;
+  --color-red-50: #2e1517;
+  --color-red-200: #5e2529;
+  --color-sky-50: #0e2231;
+  --color-sky-200: #1d4561;
+}
+
+/* Dark-coloured text that would be unreadable on dark surfaces → lighter shade of the same hue. */
+.dark :is(.text-brand-600, .text-brand-700, .text-brand-800) { color: #6ee7b7; }
+.dark :is(.text-emerald-700, .text-emerald-800) { color: #6ee7b7; }
+.dark :is(.text-amber-700, .text-amber-800, .text-amber-900) { color: #fcd34d; }
+.dark :is(.text-red-500, .text-red-600, .text-red-700, .text-red-800) { color: #fca5a5; }
+.dark :is(.text-sky-700, .text-sky-800) { color: #7dd3fc; }
+/* …but not inside the always-green panels, whose chips/badges sit on light backgrounds and keep
+   their light-theme text colours. */
+.dark .pattern-bg :is(.text-brand-700, .text-emerald-700) { color: #047857; }
+.dark .pattern-bg :is(.text-brand-800, .text-emerald-800) { color: #065f46; }
+.dark .pattern-bg :is(.text-amber-700, .text-amber-800) { color: #92400e; }
+.dark .pattern-bg .bg-emerald-50 { background-color: #ecfdf5; }
+.dark .pattern-bg .bg-amber-50 { background-color: #fffbeb; }
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-stone-50 text-slate-800 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+.pattern-bg {
+  background-color: #064e3b;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(251, 191, 36, 0.08) 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 75%, rgba(251, 191, 36, 0.08) 2px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
